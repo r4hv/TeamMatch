@@ -61,4 +61,6 @@ python -m unittest discover -s tests -v
 - Demo accounts are not included in the public repository.
 
 ## Disclaimer
-TeamMatch is a hackathon prototype. Recommendations are experimental and should not be interpreted as guaranteed team success predictions.
+TeamMatch is a hackathon prototype. Recommendations are experimental and should not be interpreted as guaranteed team success predictions. ## Contributors
+- **@r4hv**
+- **@mimi0ll**
