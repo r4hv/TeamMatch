@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="form-card wide"><h2>Your participant profile</h2><p class="text-muted">Use comma-separated skills and interests, e.g. Python, Flask, UI/UX.</p>
+<form method="post"><label class="form-label">Name</label><input class="form-control mb-3" name="name" value="{{ current_user.name }}" required>
+<label class="form-label">Skills</label><input class="form-control mb-3" name="skills" value="{{ current_user.skills }}" placeholder="Python, UI/UX, Backend">
+<label class="form-label">Interests</label><input class="form-control mb-3" name="interests" value="{{ current_user.interests }}" placeholder="AI, Education, Web">
+<label class="form-label">Short bio</label><textarea class="form-control mb-3" name="bio" rows="3">{{ current_user.bio }}</textarea>
+<button class="btn btn-primary">Save profile</button></form></div>{% endblock %}

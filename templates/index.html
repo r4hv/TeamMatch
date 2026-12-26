@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero p-5 rounded-4 mb-5"><span class="badge text-bg-light mb-3">SMART HACKATHON PLATFORM</span>
+<h1 class="display-5 fw-bold">Find your people.<br>Build something brilliant.</h1>
+<p class="lead col-lg-8">Register for a hackathon, discover complementary teammates, and form a balanced team with explainable recommendations.</p>
+<a class="btn btn-light btn-lg me-2" href="{{ url_for('register') }}">Join the hackathon</a><a class="btn btn-outline-light btn-lg" href="{{ url_for('teams') }}">Explore teams</a></section>
+<div class="row g-3 mb-5">{% for title, desc, icon in [('Register','Create your participant profile and list your skills.','📝'),('Match','Get recommendations based on team needs.','🤝'),('Build','Request to join a team and start collaborating.','🚀')] %}
+<div class="col-md-4"><div class="card h-100 p-3"><div class="fs-2">{{ icon }}</div><h3>{{ title }}</h3><p class="text-muted mb-0">{{ desc }}</p></div></div>{% endfor %}</div>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Teams looking for members</h2><a href="{{ url_for('teams') }}">View all →</a></div>
+<div class="row g-3">{% for team in teams %}<div class="col-md-6"><div class="card p-3 h-100"><h5>{{ team.name }}</h5><p>{{ team.project_idea }}</p><small class="text-muted">Needs: {{ team.required_skills }} · {{ team.spots_left }} spots left</small></div></div>{% else %}<p>No teams yet. Register and create the first one.</p>{% endfor %}</div>{% endblock %}
